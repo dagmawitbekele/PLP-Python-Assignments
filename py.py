@@ -1,11 +1,10 @@
-my_list = []  # Create an empty list
-my_list.extend([10, 20, 30, 40])  # Add 10, 20, 30, 40
-my_list.insert(1, 15)  # Insert 15 at second position
-list2 = [50, 60, 70]
-my_list.extend(list2)  # Extend with another list
-
-my_list.remove(40)  # Remove value 40 (or use pop() if you meant last element)
-my_list.sort()  # Sort in ascending order
-
-index_30 = my_list.index(30)  # Find index of 30
-print(index_30)
+def calculate_discount(price, discount_percent):
+    if discount_percent<=20:
+        Final_Price=price-(price*discount_percent/100)
+        return Final_Price
+    else:
+        return price
+price=float(input("please enter the original price: "))
+discount_percent=float(input("Please Enter the discount: "))
+Final_price=calculate_discount(price,discount_percent)
+print("The price of these item is: ", Final_price)
