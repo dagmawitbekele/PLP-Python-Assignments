@@ -1,35 +1,57 @@
-def modify_line(line):
-    """
-    Modify the line as needed.
-    For demonstration, we convert each line to uppercase.
-    """
-    return line.upper()
 
-def main():
-    # Ask user for the filename
-    input_filename = input("Enter the filename to read: ")
-    output_filename = "modified_" + input_filename  # New file name
+# Base class
+class Smartphone:
+    def __init__(self, brand, model, storage):
+        self.brand = brand
+        self.model = model
+        self.storage = storage
+    
+    def call(self, number):
+        print(f"{self.brand} {self.model} is calling {number}... 📞")
+    
+    def info(self):
+        print(f"Brand: {self.brand}, Model: {self.model}, Storage: {self.storage}GB")
 
-    try:
-        # Open the input file for reading
-        with open(input_filename, "r") as infile:
-            lines = infile.readlines()
-        
-        # Modify lines
-        modified_lines = [modify_line(line) for line in lines]
+# Child class with inheritance
+class GamingPhone(Smartphone):
+    def __init__(self, brand, model, storage, gpu):
+        super().__init__(brand, model, storage)  # Call parent constructor
+        self.gpu = gpu
+    
+    # Polymorphism: overriding info()
+    def info(self):
+        print(f"Brand: {self.brand}, Model: {self.model}, Storage: {self.storage}GB, GPU: {self.gpu}")
 
-        # Write modified lines to a new file
-        with open(output_filename, "w") as outfile:
-            outfile.writelines(modified_lines)
-        
-        print(f"Modified content has been written to '{output_filename}'.")
+# Example usage
+phone1 = Smartphone("Samsung", "Galaxy S24", 256)
+phone2 = GamingPhone("Asus", "ROG Phone 7", 512, "Adreno 740")
 
-    except FileNotFoundError:
-        print(f"Error: The file '{input_filename}' does not exist.")
-    except PermissionError:
-        print(f"Error: You don't have permission to read '{input_filename}'.")
-    except Exception as e:
-        print(f"An unexpected error occurred: {e}")
+phone1.info()
+phone1.call("123456789")
 
-if __name__ == "__main__":
-    main()
+phone2.info()
+phone2.call("987654321")
+
+# Activity 2: Polymorphism Challenge
+
+class Animal:
+    def move(self):
+        print("Animals can move in different ways.")
+
+class Dog(Animal):
+    def move(self):
+        print("Dog is running")
+
+class Bird(Animal):
+    def move(self):
+        print("Bird is flying")
+
+class Fish(Animal):
+    def move(self):
+        print("Fish is swimming")
+
+# Example usage
+animals = [Dog(), Bird(), Fish()]
+
+for a in animals:
+    a.move()
